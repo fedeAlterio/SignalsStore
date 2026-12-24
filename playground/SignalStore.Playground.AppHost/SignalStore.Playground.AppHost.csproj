@@ -1,0 +1,16 @@
+<Project Sdk="Aspire.AppHost.Sdk/17.0.1">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <UserSecretsId>5b0f3f0e-2a5c-4c55-9a3e-6c1a9f1f6a21</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+
+</Project>

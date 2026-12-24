@@ -1,0 +1,16 @@
+{
+  "name": "signalstore-playground-reader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prestart": "npm --prefix ../../src/SignalStore.Web/libs/client install && npm --prefix ../../src/SignalStore.Web/libs/client run build && tsc",
+    "start": "node dist/reader.js"
+  },
+  "dependencies": {
+    "@signalstore/client": "file:../../src/SignalStore.Web/libs/client"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~7.1.2"
+  }
+}

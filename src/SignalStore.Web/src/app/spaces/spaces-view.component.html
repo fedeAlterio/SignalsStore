@@ -1,0 +1,27 @@
+<div class="toolbar">
+  <ss-search-field name="Search spaces" [(text)]="text" />
+  <button type="button" class="button button--primary" (click)="addASpace()"><ss-icon name="add" />New space</button>
+</div>
+<main>
+  @let load = spaces.load();
+  @if (load.kind === 'failed') {
+    <div class="view-message">
+      <p class="problem" role="alert">The spaces could not be read: {{ load.problem }}</p>
+      <button type="button" class="button" (click)="spaces.reload()">Try again</button>
+    </div>
+  }
+  @if (spaces.known().length > 0) {
+    <div class="cards">
+      @for (space of found(); track space.name) {
+        <ss-space-card [space]="space" />
+      }
+    </div>
+    @if (found().length === 0) {
+      <p class="view-message muted">No space has “{{ text() }}” in its name.</p>
+    }
+  } @else if (load.kind === 'loading') {
+    <p class="view-message muted">Loading…</p>
+  } @else if (load.kind === 'loaded') {
+    <p class="view-message muted">There are no spaces yet. A space holds a group of variables, isolated from the others.</p>
+  }
+</main>

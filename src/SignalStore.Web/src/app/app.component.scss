@@ -1,0 +1,7 @@
+:host { display: flex; height: 100dvh; }
+.page { display: flex; flex: 1; flex-direction: column; min-width: 0; container: page / inline-size; }
+header { display: flex; align-items: center; gap: 8px; flex: none; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+header a { color: var(--text-secondary); text-decoration: none; }
+header a:hover { color: var(--text); }
+h1 { min-width: 0; margin: 0; overflow: hidden; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.lost { margin-left: auto; color: var(--warning); font-size: 0.8125rem; }

@@ -1,0 +1,58 @@
+<Solution>
+  <Folder Name="/example/">
+    <File Path="example/README.md" />
+  </Folder>
+  <Folder Name="/example/app/">
+    <File Path="example/app/write-the-home.sh" />
+  </Folder>
+  <Folder Name="/example/docker/">
+    <File Path="example/docker/.env.example" />
+    <File Path="example/docker/docker-compose.yml" />
+    <File Path="example/docker/README.md" />
+  </Folder>
+  <Folder Name="/example/kubernetes/">
+    <File Path="example/kubernetes/app.yaml" />
+    <File Path="example/kubernetes/postgres.yaml" />
+    <File Path="example/kubernetes/README.md" />
+    <File Path="example/kubernetes/secrets.yaml" />
+    <File Path="example/kubernetes/values.yaml" />
+  </Folder>
+  <Folder Name="/playground/">
+    <File Path="playground/README.md" />
+    <Project Path="playground/reader-typescript/SignalStore.Playground.Reader.TypeScript.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+    <Project Path="playground/SignalStore.Playground.AppHost/SignalStore.Playground.AppHost.csproj" />
+    <Project Path="playground/SignalStore.Playground.Home/SignalStore.Playground.Home.csproj" />
+    <Project Path="playground/SignalStore.Playground.HomePaths/SignalStore.Playground.HomePaths.csproj" />
+    <Project Path="playground/SignalStore.Playground.Reader/SignalStore.Playground.Reader.csproj" />
+    <Project Path="playground/SignalStore.Playground.Writer/SignalStore.Playground.Writer.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SignalStore.AspNetCore/SignalStore.AspNetCore.csproj" />
+    <Project Path="src/SignalStore.Client/SignalStore.Client.csproj" />
+    <Project Path="src/SignalStore.Contracts/SignalStore.Contracts.csproj" />
+    <Project Path="src/SignalStore.Engine.Contracts/SignalStore.Engine.Contracts.csproj" />
+    <Project Path="src/SignalStore.Engine/SignalStore.Engine.csproj" />
+    <Project Path="src/SignalStore.GrpcContracts/SignalStore.GrpcContracts.csproj" />
+    <Project Path="src/SignalStore.HttpContracts/SignalStore.HttpContracts.csproj" />
+    <Project Path="src/SignalStore.Page/SignalStore.Page.csproj" />
+    <Project Path="src/SignalStore.Server/SignalStore.Server.csproj" />
+    <Project Path="src/SignalStore.Web/libs/client/SignalStore.Client.TypeScript.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+    <Project Path="src/SignalStore.Web/SignalStore.Web.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SignalStore.AspNetCore.Tests/SignalStore.AspNetCore.Tests.csproj" />
+    <Project Path="tests/SignalStore.Client.Tests/SignalStore.Client.Tests.csproj" />
+    <Project Path="tests/SignalStore.Engine.Tests/SignalStore.Engine.Tests.csproj" />
+    <Project Path="tests/SignalStore.Page.Tests/SignalStore.Page.Tests.csproj" />
+    <Project Path="tests/SignalStore.Server.Tests/SignalStore.Server.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+{
+  "name": "@signalstore/client",
+  "version": "0.1.0",
+  "description": "Client of SignalStore for browsers and Node: reads, writes and follows live variables.",
+  "private": true,
+  "license": "MIT",
+  "author": "Federico Alterio",
+  "keywords": ["signalstore", "realtime", "variables", "signals", "state"],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test --test-timeout=20000 \"dist-test/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~7.1.2"
+  }
+}

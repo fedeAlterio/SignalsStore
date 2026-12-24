@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "SignalStore.slnx",
+    "projects": [
+      "src\\SignalStore.Client\\SignalStore.Client.csproj",
+      "src\\SignalStore.Contracts\\SignalStore.Contracts.csproj",
+      "src\\SignalStore.GrpcContracts\\SignalStore.GrpcContracts.csproj",
+      "src\\SignalStore.HttpContracts\\SignalStore.HttpContracts.csproj"
+    ]
+  }
+}

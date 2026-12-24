@@ -1,0 +1,5 @@
+:host { --table-columns: minmax(220px, 2fr) minmax(160px, 1.6fr) minmax(160px, 1.6fr) 112px; display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.8125rem; }
+@container page (max-width: 930px) {
+  :host { --table-columns: minmax(0, 1fr) 112px; }
+}

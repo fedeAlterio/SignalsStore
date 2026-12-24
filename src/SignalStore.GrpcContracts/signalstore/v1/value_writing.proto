@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package signalstore.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "SignalStore.GrpcContracts.V1";
+
+service ValueWriting {
+  rpc WriteValues(stream WriteRequest) returns (stream WriteReply);
+}
+
+message WriteRequest {
+  oneof content {
+    OpenSpace open_space = 1;
+    NameVariables name_variables = 2;
+    WriteBatch write_batch = 3;
+  }
+}
+
+message OpenSpace {
+  string space = 1;
+}
+
+message NameVariables {
+  repeated NamedVariable variables = 1;
+}
+
+message NamedVariable {
+  uint32 variable_number = 1;
+  string path = 2;
+}
+
+message WriteBatch {
+  uint64 batch_number = 1;
+  repeated ValueWrite writes = 2;
+}
+
+message ValueWrite {
+  uint32 variable_number = 1;
+  oneof value {
+    double number = 2;
+    string text = 3;
+    bool boolean = 4;
+    string json = 5;
+  }
+  google.protobuf.Timestamp measured_at = 6;
+}
+
+message WriteReply {
+  repeated BatchOutcome batch_outcomes = 1;
+}
+
+message BatchOutcome {
+  uint64 batch_number = 1;
+  repeated uint32 indexes_ignored_as_older = 2;
+  repeated RejectedWrite rejected = 3;
+}
+
+message RejectedWrite {
+  uint32 index_in_batch = 1;
+  string reason = 2;
+}

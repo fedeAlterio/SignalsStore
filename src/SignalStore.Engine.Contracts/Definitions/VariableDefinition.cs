@@ -1,0 +1,3 @@
+namespace SignalStore.Engine.Contracts.Definitions;
+
+public union VariableDefinition(PlainVariableDefinition, ComputedVariableDefinition, EffectVariableDefinition, CronJobVariableDefinition);

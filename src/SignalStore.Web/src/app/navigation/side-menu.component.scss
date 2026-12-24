@@ -1,0 +1,17 @@
+:host { display: flex; flex: none; flex-direction: column; width: 216px; border-right: 1px solid var(--border); overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 12px; flex: none; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 600; text-decoration: none; }
+.brand img { width: 24px; height: 24px; }
+nav { display: flex; flex: 1; flex-direction: column; gap: 2px; min-height: 0; padding: 8px; overflow-y: auto; }
+.divider { flex: none; height: 1px; margin: 6px 0; background: var(--border-subtle); }
+.heading { flex: none; padding: 4px 8px 6px; overflow: hidden; color: var(--text-faint); font-size: 0.75rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.item { display: flex; align-items: center; gap: 12px; flex: none; height: 32px; padding: 0 8px; border: 0; background: none; color: var(--text-secondary); font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
+.item:hover { background: var(--bg-hover); color: var(--text); }
+.item[aria-current] { background: var(--bg-active); color: var(--text); font-weight: 600; }
+.collapse { margin: 8px; }
+
+:host(.collapsed) { width: 48px; }
+:host(.collapsed) .label { display: none; }
+@media (max-width: 900px) {
+  :host { width: 48px; }
+  .label, .collapse { display: none; }
+}

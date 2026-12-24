@@ -1,0 +1,46 @@
+name: signalstore-example
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: signalstore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  signalstore:
+    image: ${SIGNALSTORE_IMAGE:-signalstore:local}
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Database=signalstore;Username=postgres;Password=${POSTGRES_PASSWORD}
+      SignalStore__AccessToken: ${SIGNALSTORE_ACCESS_TOKEN:?Copy .env.example to .env}
+    ports:
+      - "127.0.0.1:${SIGNALSTORE_PORT:-8080}:8080"
+      - "127.0.0.1:${SIGNALSTORE_GRPC_PORT:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    stop_grace_period: 1m
+    restart: unless-stopped
+
+  app:
+    image: curlimages/curl:8.16.0
+    command: ["sh", "/app/write-the-home.sh"]
+    environment:
+      SIGNALSTORE_URL: http://signalstore:8080
+      SIGNALSTORE_ACCESS_TOKEN: ${SIGNALSTORE_ACCESS_TOKEN}
+    volumes:
+      - ../app:/app:ro
+    depends_on:
+      - signalstore
+    init: true
+    restart: unless-stopped
+
+volumes:
+  postgres:

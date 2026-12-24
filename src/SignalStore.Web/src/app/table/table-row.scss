@@ -1,0 +1,29 @@
+.cell { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 12px; overflow: hidden; }
+.cell--description, .cell--type, .cell--changed { display: block; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.cell--changed { font-variant-numeric: tabular-nums; }
+.cell--actions { justify-content: flex-end; gap: 2px; padding: 0 8px; }
+.name { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kind { color: var(--text-faint); }
+.kind[data-kind='computed'] { color: var(--syntax-builtin); }
+.kind[data-kind='effect'] { color: var(--syntax-function); }
+.kind[data-kind='cronJob'] { color: var(--syntax-keyword); }
+.whole-value { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; height: 35px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.whole-value:hover .value { text-decoration: underline; text-underline-offset: 3px; }
+.value, .failed { min-width: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.failed { color: var(--danger); }
+.unit { flex: none; color: var(--text-faint); font-size: 0.75rem; }
+.swatch { flex: none; width: 14px; height: 14px; border: 1px solid var(--border-control); }
+.write { margin-left: auto; }
+.tag { flex: none; padding: 2px 6px; background: var(--bg-active); color: var(--text-secondary); font-size: 0.6875rem; }
+.toggle { display: flex; align-items: center; gap: 8px; min-width: 0; height: 36px; padding: 0; border: 0; background: none; text-align: left; }
+.toggle .name { font-weight: 600; }
+.cell--description-of-namespace { grid-column: 2 / -2; }
+@media (hover: hover) {
+  .icon-button, ss-menu { opacity: 0; }
+  :host(:hover) :is(.icon-button, ss-menu), .icon-button:focus-visible, ss-menu:focus-within { opacity: 1; }
+}
+@container page (max-width: 930px) {
+  .cell--name-of-namespace { grid-column: 1 / -2; }
+  .cell--actions { grid-column: -2; }
+  .cell--description, .cell--tags, .cell--type, .cell--changed { display: none; }
+}

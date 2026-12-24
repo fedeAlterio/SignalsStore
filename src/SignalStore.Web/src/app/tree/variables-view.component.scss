@@ -1,0 +1,4 @@
+:host { --table-columns: minmax(220px, 2.4fr) minmax(160px, 1.8fr) minmax(120px, 1.6fr) minmax(80px, 1fr) minmax(90px, 0.9fr) 170px 88px; display: flex; flex: 1; flex-direction: column; min-height: 0; }
+@container page (max-width: 930px) {
+  :host { --table-columns: minmax(0, 1.2fr) minmax(0, 1fr) 80px; }
+}

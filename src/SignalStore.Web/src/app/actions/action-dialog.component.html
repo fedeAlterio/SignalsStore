@@ -1,0 +1,39 @@
+<ss-dialog-frame
+  [heading]="existing() ? 'Edit action' : 'New action'"
+  [subtitle]="existing()?.name ?? ''"
+  [width]="820"
+  [confirmLabel]="existing() ? 'Save' : 'Create'"
+  [isBusy]="submission.isRunning()"
+  [hasChanges]="hasChanges()"
+  (confirm)="save()"
+  (closed)="closed.emit()"
+>
+  <div class="fields">
+    @if (existing() === undefined) {
+      <ss-form-row label="Name" [problem]="problems().name">
+        <ss-text-input [isMonospaced]="true" [text]="draft().name" (textChange)="change({ name: $event })" />
+      </ss-form-row>
+    }
+    <ss-form-row label="Parameters" hint="The script reads each one by its name." [problem]="problems().parameters">
+      <ss-action-parameters-input [parameters]="draft().parameters" (parametersChange)="change({ parameters: $event })" />
+    </ss-form-row>
+    <ss-form-row label="Runs">
+      <ss-segmented-control name="Runs" [choices]="runs" [chosen]="draft().runs" (chosenChange)="change({ runs: $event })" />
+    </ss-form-row>
+    @if (draft().runs === 'onlyWhen') {
+      <ss-form-row label="Condition" hint="A C# expression that gives true or false." [problem]="problems().condition ?? problemOfTheCondition()">
+        <ss-text-input [isMonospaced]="true" [text]="draft().condition" (textChange)="change({ condition: $event })" />
+      </ss-form-row>
+      <ss-form-row label="Otherwise tell">
+        <ss-text-input placeholder="Why it did not run" [text]="draft().rejectionMessage" (textChange)="change({ rejectionMessage: $event })" />
+      </ss-form-row>
+    }
+    <ss-form-row label="Many at once">
+      <ss-choice-menu name="Many at once" [choices]="coalescings" [chosen]="draft().coalescing" (chosenChange)="change({ coalescing: $event })" />
+    </ss-form-row>
+    <ss-code-editor name="C# statements" [lines]="10" [problems]="codeProblems()" [suggestVariables]="suggestVariables" [code]="draft().source" (codeChange)="change({ source: $event })" />
+    @if (existing(); as saved) {
+      <ss-paths-used-by-a-script [style.visibility]="hasChanges() ? 'hidden' : 'visible'" [reads]="saved.reads" [writes]="saved.writes" />
+    }
+  </div>
+</ss-dialog-frame>

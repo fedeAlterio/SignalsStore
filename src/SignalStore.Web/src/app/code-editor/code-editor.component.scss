@@ -1,0 +1,7 @@
+:host { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+:host(.full-screen) { position: fixed; inset: 0; z-index: 10; padding: 12px; background: var(--bg); }
+.head { display: flex; align-items: center; }
+.name { flex: 1; color: var(--text-secondary); font-size: 0.8125rem; }
+.editor { min-height: 56px; border: 1px solid var(--border-control); background: var(--bg-elevated); overflow: hidden; }
+.editor:focus-within { border-color: var(--focus); }
+:host(.full-screen) .editor { flex: 1; }

@@ -1,0 +1,3 @@
+namespace SignalStore.Engine.Contracts.Functions;
+
+public union SpaceFunctionDefinition(ScalarFunctionDefinition, ComputedBodyFunctionDefinition, EffectBodyFunctionDefinition);

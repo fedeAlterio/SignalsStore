@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\PublishedPackage.props" />
+
+  <PropertyGroup>
+    <Description>Client of SignalStore for .NET: reads, writes and follows live variables.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SignalStore.Client.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SignalStore.GrpcContracts\SignalStore.GrpcContracts.csproj" />
+    <ProjectReference Include="..\SignalStore.HttpContracts\SignalStore.HttpContracts.csproj" />
+  </ItemGroup>
+
+</Project>

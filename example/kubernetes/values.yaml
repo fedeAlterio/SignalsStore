@@ -1,0 +1,7 @@
+replicas: 2
+
+image:
+  repository: signalstore
+  tag: local
+
+existingSecret: signalstore-secrets

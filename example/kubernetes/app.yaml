@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: home-app
+  template:
+    metadata:
+      labels:
+        app: home-app
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: home-app
+          image: curlimages/curl:8.16.0
+          command: ["sh", "/app/write-the-home.sh"]
+          env:
+            - name: SIGNALSTORE_URL
+              value: http://signalstore
+            - name: SIGNALSTORE_ACCESS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: signalstore-secrets
+                  key: access-token
+          volumeMounts:
+            - name: app
+              mountPath: /app
+      volumes:
+        - name: app
+          configMap:
+            name: home-app

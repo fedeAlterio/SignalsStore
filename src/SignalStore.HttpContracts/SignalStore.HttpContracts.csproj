@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\PublishedPackage.props" />
+
+  <PropertyGroup>
+    <Description>Messages of the HTTP API of SignalStore. Installed by SignalStore.Client.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SignalStore.Contracts\SignalStore.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

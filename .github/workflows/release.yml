@@ -1,0 +1,127 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      number: ${{ steps.read.outputs.number }}
+      is-preview: ${{ steps.read.outputs.is-preview }}
+    steps:
+      - id: read
+        name: Read the version from the tag
+        run: |
+          number="${GITHUB_REF_NAME#v}"
+          if [[ ! "$number" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[a-z]+\.(0|[1-9][0-9]*))?$ ]]; then
+            echo "::error::The tag must look like v1.2.3 or v1.2.3-preview.1, found '$GITHUB_REF_NAME'"
+            exit 1
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          if [[ "$number" == *-* ]]; then
+            echo "is-preview=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is-preview=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  checks:
+    name: Checks
+    needs: version
+    uses: ./.github/workflows/checks.yml
+
+  image:
+    name: Server image
+    needs: [version, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: metadata
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/signalstore
+          tags: type=semver,pattern={{version}}
+          labels: |
+            org.opencontainers.image.title=SignalStore
+            org.opencontainers.image.licenses=MIT
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.metadata.outputs.tags }}
+          labels: ${{ steps.metadata.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  chart:
+    name: Helm chart
+    needs: [version, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: helm package deploy/helm/signalstore --version "$VERSION" --app-version "$VERSION"
+      - name: Publish the chart
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$REGISTRY_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          helm push "signalstore-$VERSION.tgz" "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts"
+
+  nuget:
+    name: NuGet packages
+    needs: [version, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Make the packages
+        run: dotnet pack PublishedPackages.slnf --configuration Release --output packages -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true
+      - name: Publish the packages
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push "packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  release-notes:
+    name: GitHub release
+    needs: [version, image, chart, nuget]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --prerelease=${{ needs.version.outputs.is-preview }}

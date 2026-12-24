@@ -1,0 +1,12 @@
+SignalStore is reachable inside the cluster at http://{{ include "signalstore.name" . }}.{{ .Release.Namespace }}:{{ .Values.service.port }}
+{{- if .Values.grpc.enabled }}
+Services that write many values open streams over gRPC at dns:///{{ include "signalstore.name" . }}-grpc.{{ .Release.Namespace }}:{{ .Values.grpc.port }}
+{{- end }}
+
+Open the page from this computer:
+  kubectl --namespace {{ .Release.Namespace }} port-forward service/{{ include "signalstore.name" . }} 8080:{{ .Values.service.port }}
+  http://localhost:8080
+{{- if and (not .Values.existingSecret) (not .Values.accessToken) }}
+
+No access token is set: everyone who reaches the service can read and change everything.
+{{- end }}

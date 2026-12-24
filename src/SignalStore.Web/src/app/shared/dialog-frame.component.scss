@@ -1,0 +1,12 @@
+.dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--border); background: var(--bg); color: var(--text); box-shadow: var(--shadow); overflow: hidden; }
+.dialog::backdrop { background: var(--scrim); }
+.dialog__form { display: flex; flex-direction: column; max-height: calc(100dvh - 26px); }
+.dialog__head { display: flex; align-items: center; gap: 10px; flex: none; height: 48px; padding: 0 10px 0 20px; border-bottom: 1px solid var(--border-subtle); }
+.dialog__title { flex: none; margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.dialog__subtitle { flex: 1; min-width: 0; color: var(--text-faint); font-family: var(--font-mono); font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dialog__body { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.dialog__problem { flex: none; max-height: 30dvh; padding: 10px 20px; background: var(--danger-bg); overflow-y: auto; }
+.dialog__footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; flex: none; padding: 10px 20px; border-top: 1px solid var(--border-subtle); }
+.dialog__footer[hidden] { display: none; }
+.dialog__question { margin-right: auto; font-size: 0.8125rem; }
+.dialog__success { flex: none; margin: 0; padding: 10px 20px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.8125rem; }

@@ -1,0 +1,51 @@
+<ss-dialog-frame
+  [heading]="existing() ? 'Edit variable' : 'New variable'"
+  [subtitle]="existing()?.path ?? ''"
+  [width]="hasAScript() ? 820 : 560"
+  [confirmLabel]="existing() ? 'Save' : 'Create'"
+  [isBusy]="submission.isRunning()"
+  [hasChanges]="hasChanges()"
+  [problem]="problem()"
+  [success]="success()"
+  (confirm)="save()"
+  (closed)="closed.emit()"
+>
+  <div class="fields">
+    @if (existing() === undefined) {
+      <ss-form-row label="Path" hint="Dots separate the namespaces, such as room1.heater.temperature." [problem]="submission.onceAttempted(pathProblem())">
+        <ss-text-input [isMonospaced]="true" [(text)]="path" />
+      </ss-form-row>
+      <ss-form-row label="Kind">
+        <ss-segmented-control name="Kind" [choices]="kinds" [chosen]="kind()" (chosenChange)="kind.set($event)" />
+      </ss-form-row>
+    }
+    <ss-form-row label="Description"><ss-text-input [(text)]="description" /></ss-form-row>
+    <ss-form-row label="Tags">
+      <ss-text-list-input name="Tags" placeholder="Add a tag" [suggest]="suggestTags" [(texts)]="tags" />
+    </ss-form-row>
+    @if (fixedType(); as type) {
+      <ss-form-row label="Type"><span class="fixed">{{ type }}</span></ss-form-row>
+    } @else {
+      @switch (kind()) {
+        @case ('plain') {
+          <ss-plain-form #form [showsProblems]="submission.wasAttempted()" />
+        }
+        @case ('computed') {
+          <ss-computed-form #form [initial]="existing()?.definition" [showsProblems]="submission.wasAttempted()" [rejection]="submission.problem()" />
+        }
+        @case ('effect') {
+          <ss-effect-form #form [initial]="existing()?.definition" [showsProblems]="submission.wasAttempted()" [rejection]="submission.problem()" />
+        }
+        @case ('cronJob') {
+          <ss-cron-job-form #form [initial]="existing()?.definition" [showsProblems]="submission.wasAttempted()" />
+        }
+      }
+    }
+    @if (existing(); as saved) {
+      <ss-paths-used-by-a-script [style.visibility]="keepsTheDefinition() ? 'visible' : 'hidden'" [reads]="saved.reads" [writes]="saved.writes" />
+    }
+  </div>
+  @if (hasAScript()) {
+    <button dialogFooter type="button" class="button" [disabled]="submission.isRunning()" (click)="check()">Check without saving</button>
+  }
+</ss-dialog-frame>

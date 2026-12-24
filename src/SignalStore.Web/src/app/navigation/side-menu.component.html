@@ -1,0 +1,14 @@
+<a class="brand" [ssPlaceLink]="allSpaces" [isShortcut]="true" aria-label="SignalStore" title="SignalStore"><img src="favicon.svg" alt="" /><span class="label">SignalStore</span></a>
+<nav aria-label="Main">
+  <a class="item" [ssPlaceLink]="allSpaces" aria-label="Spaces" title="Spaces"><ss-icon name="spaces" [size]="16" /><span class="label">Spaces</span></a>
+  @if (shownSpace(); as name) {
+    <div class="divider"></div>
+    <span class="heading label" [title]="name">{{ name }}</span>
+    @for (link of linksOfTheSpace(); track link.view) {
+      <a class="item" [ssPlaceLink]="link.place" [attr.aria-label]="link.label" [title]="link.label"><ss-icon [name]="link.view" [size]="16" /><span class="label">{{ link.label }}</span></a>
+    }
+  }
+</nav>
+<button type="button" class="item collapse" [attr.aria-expanded]="!isCollapsed()" [attr.aria-label]="isCollapsed() ? 'Expand the menu' : 'Collapse the menu'" [title]="isCollapsed() ? 'Expand the menu' : 'Collapse the menu'" (click)="collapseOrExpand()">
+  <ss-icon [name]="isCollapsed() ? 'expand' : 'collapse'" [size]="16" /><span class="label">Collapse</span>
+</button>

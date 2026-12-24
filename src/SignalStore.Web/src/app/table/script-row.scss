@@ -1,0 +1,4 @@
+.cell { min-width: 0; padding: 0 12px; color: var(--text-secondary); font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name { color: var(--text); }
+.buttons { display: flex; justify-content: flex-end; gap: 2px; padding: 0 8px; }
+@container page (max-width: 930px) { .cell:not(.name) { display: none; } }

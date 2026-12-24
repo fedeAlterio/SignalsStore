@@ -1,0 +1,36 @@
+<div role="cell" class="cell cell--name" [style.padding-left.px]="indentation()" [title]="path()">
+  <ss-icon class="kind" [attr.data-kind]="kind()" [name]="kind()" [title]="nameOfTheKind()" />
+  <span class="name">{{ name() }}</span>
+</div>
+<div role="cell" class="cell cell--value">
+  @if (variable(); as variable) {
+    <button type="button" class="whole-value" aria-haspopup="dialog" [attr.aria-label]="'Show the whole value of ' + path() + ': ' + (variable.error ?? valueText() + ' ' + (unit() ?? ''))" (click)="actions.showTheWholeValueOf(path())">
+      @if (variable.error; as error) {
+        <span class="failed" [title]="error">{{ error }}</span>
+      } @else {
+        @if (color(); as color) {
+          <span class="swatch" [style.background]="color"></span>
+        }
+        <span class="value" [title]="valueText()">{{ valueText() }}</span>
+        <span class="unit">{{ unit() }}</span>
+      }
+    </button>
+    @if (kind() === 'plain') {
+      <button type="button" class="icon-button write" title="Write value" [attr.aria-label]="'Write the value of ' + path()" (click)="actions.writeTheValueOf(path())"><ss-icon name="edit" [size]="13" /></button>
+    }
+  }
+</div>
+<div role="cell" class="cell cell--description" [title]="variable()?.description ?? ''">{{ variable()?.description }}</div>
+<div role="cell" class="cell cell--tags">
+  @for (tag of variable()?.tags; track tag) {
+    <span class="tag">{{ tag }}</span>
+  }
+</div>
+<div role="cell" class="cell cell--type" [style.color]="typeColor()" [title]="typeText()">{{ typeText() }}</div>
+<div role="cell" class="cell cell--changed">{{ changedAt() }}</div>
+<div role="cell" class="cell cell--actions">
+  @if (variable() !== undefined) {
+    <button type="button" class="icon-button" title="Edit" [attr.aria-label]="'Edit ' + path()" (click)="actions.edit(path())"><ss-icon [name]="kind() === 'computed' || kind() === 'effect' ? 'code' : 'edit'" /></button>
+  }
+  <button type="button" class="icon-button icon-button--danger" title="Delete" [attr.aria-label]="'Delete ' + path()" (click)="actions.deleteTheVariable(path())"><ss-icon name="delete" /></button>
+</div>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\PublishedPackage.props" />
+
+  <PropertyGroup>
+    <Description>Values, types and paths of the variables of SignalStore. Installed by SignalStore.Client.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SignalStore.Engine.Contracts" />
+  </ItemGroup>
+
+</Project>

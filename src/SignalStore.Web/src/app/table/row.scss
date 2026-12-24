@@ -1,0 +1,5 @@
+:host { display: grid; grid-template-columns: var(--resized-columns, var(--table-columns)); align-items: center; min-height: 36px; border-bottom: 1px solid var(--border-subtle); font-size: 0.8125rem; }
+:host(:hover) { background: var(--bg-elevated); }
+@container page (max-width: 930px) {
+  :host { grid-template-columns: var(--table-columns); }
+}

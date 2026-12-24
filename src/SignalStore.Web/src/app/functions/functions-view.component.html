@@ -1,0 +1,25 @@
+<div class="toolbar">
+  <span class="muted">Code shared by the other scripts. New functions are added through the API or an agent.</span>
+</div>
+<main class="table" role="table" aria-label="Functions">
+  <ss-table-header table="functions" [labels]="columns" [columnsShownWhenNarrow]="1" />
+  @let current = functions.current();
+  @switch (current.kind) {
+    @case ('waiting') {
+      <p class="view-message muted">Loading…</p>
+    }
+    @case ('failed') {
+      <div class="view-message">
+        <p class="problem" role="alert">{{ current.problem }}</p>
+        <button type="button" class="button" (click)="functions.readAgain()">Try again</button>
+      </div>
+    }
+    @case ('read') {
+      @for (function of current.items; track function.name) {
+        <ss-function-row [function]="function" (edit)="edit(function.name)" (delete)="askBeforeDeleting(function)" />
+      } @empty {
+        <p class="view-message muted">This space has no functions yet.</p>
+      }
+    }
+  }
+</main>

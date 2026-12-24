@@ -1,0 +1,62 @@
+name: Check
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: Server and .NET client
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/SignalStore.Web/package-lock.json
+      - name: Test and build the page
+        working-directory: src/SignalStore.Web
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - run: dotnet build SignalStore.slnx --configuration Release
+      - run: dotnet test SignalStore.slnx --configuration Release --no-build
+      - name: Check that the packages can be made
+        run: dotnet pack PublishedPackages.slnf --configuration Release --no-build --output packages
+
+  typescript-client:
+    name: TypeScript client
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: src/SignalStore.Web/libs/client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm pack --dry-run
+
+  chart:
+    name: Helm chart
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: helm lint deploy/helm/signalstore --set postgres.connectionString=Host=postgres
+      - run: helm template signalstore deploy/helm/signalstore --set postgres.connectionString=Host=postgres

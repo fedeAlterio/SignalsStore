@@ -1,0 +1,6 @@
+apiVersion: v2
+name: signalstore
+description: Real-time variables, computed values and effects behind an HTTP API.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

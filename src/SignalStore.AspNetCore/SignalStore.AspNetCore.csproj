@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);MCPEXP005</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore.Server" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+    <PackageReference Include="ModelContextProtocol.Extensions.Skills" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SignalStore.Engine\SignalStore.Engine.csproj" />
+    <ProjectReference Include="..\SignalStore.GrpcContracts\SignalStore.GrpcContracts.csproj" />
+    <ProjectReference Include="..\SignalStore.HttpContracts\SignalStore.HttpContracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Mcp\Guides\script-language\SKILL.md" LogicalName="script-language/SKILL.md" />
+    <EmbeddedResource Include="Mcp\Guides\stream-client\SKILL.md" LogicalName="stream-client/SKILL.md" />
+  </ItemGroup>
+
+</Project>

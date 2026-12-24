@@ -1,0 +1,49 @@
+@let shown = place();
+@let load = spaces.load();
+<ss-side-menu />
+<div class="page">
+  <header>
+    @if (shown.kind === 'space') {
+      <a [ssPlaceLink]="allSpaces">Spaces</a>
+      <span class="muted" aria-hidden="true">/</span>
+      <h1 [title]="shown.name">{{ shown.name }}</h1>
+      @if (spaces.selected() !== undefined) {
+        <ss-space-options-menu />
+      }
+    } @else {
+      <h1>Spaces</h1>
+    }
+    @if (streams.lossCause(); as cause) {
+      <span class="lost" role="status" [title]="cause">Connection lost, trying again…</span>
+    }
+  </header>
+  @if (shown.kind === 'allSpaces') {
+    <ss-spaces-view />
+  } @else if (spaces.selected() !== undefined) {
+    @switch (shown.view) {
+      @case ('variables') {
+        <ss-variables-view />
+      }
+      @case ('actions') {
+        <ss-actions-view />
+      }
+      @case ('functions') {
+        <ss-functions-view />
+      }
+    }
+  } @else if (load.kind === 'failed') {
+    <div class="view-message">
+      <p class="problem" role="alert">The spaces could not be read: {{ load.problem }}</p>
+      <button type="button" class="button" (click)="spaces.reload()">Try again</button>
+    </div>
+  } @else if (spaces.missingName(); as name) {
+    <div class="view-message">
+      <p class="muted">There is no space named {{ name }}: it may have been deleted.</p>
+      <a class="button" [ssPlaceLink]="allSpaces">See all the spaces</a>
+    </div>
+  } @else {
+    <p class="view-message muted">Loading…</p>
+  }
+</div>
+<ss-dialog-outlet />
+<ss-notifications />

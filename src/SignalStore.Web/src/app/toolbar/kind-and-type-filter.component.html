@@ -1,0 +1,33 @@
+<div #anchor class="anchor" [class.anchor--filtering]="isFiltering()">
+  <button #openButton type="button" class="open" aria-haspopup="dialog" [attr.aria-expanded]="popup.isOpen()" (pointerdown)="popup.noticeThePressOfItsAnchor()" (click)="popup.toggle($event)">
+    <ss-icon name="filter" [size]="13" />
+    <span class="label">{{ label() }}</span>
+    @if (!isFiltering()) {
+      <ss-icon name="chevronDown" [size]="13" />
+    }
+  </button>
+  @if (isFiltering()) {
+    <button type="button" class="icon-button" title="Clear" aria-label="Clear the kinds and types" (click)="clear(); openButton.focus()"><ss-icon name="close" [size]="12" /></button>
+  }
+</div>
+<div #popup="ssPopup" class="panel" role="dialog" aria-label="Filter by kind and type" [ssPopup]="anchor" [tallest]="520">
+  <div class="head">
+    <span>Filter by kind and type</span>
+    <button type="button" class="clear" [attr.aria-disabled]="!isFiltering()" (click)="clear()">Clear</button>
+  </div>
+  <ss-pill-group class="kinds" label="Kind">
+    <button ssPill [isOn]="kinds().length === 0" (click)="kinds.set([])">All</button>
+    @for (kind of everyKind; track kind) {
+      <button ssPill [isOn]="kinds().includes(kind)" (click)="toggleTheKind(kind)">{{ labelOfKind[kind] }}</button>
+    }
+  </ss-pill-group>
+  @for (family of families; track family.label) {
+    <ss-pill-group [label]="family.label">
+      <button pillGroupName type="button" class="family" [attr.aria-pressed]="isWholeFamilyChosen(family, types())" [title]="'Every type in ' + family.label" (click)="types.set(withTheFamilyToggled(family, types()))">{{ family.label }}</button>
+      @for (type of family.types; track type) {
+        <button ssPill [isOn]="types().includes(type)" [color]="colorOfType[type]" (click)="toggleTheType(type)">{{ labelOfType[type] }}</button>
+      }
+    </ss-pill-group>
+  }
+  <p class="foot">{{ types().length }} of {{ numberOfTypes }} types selected</p>
+</div>

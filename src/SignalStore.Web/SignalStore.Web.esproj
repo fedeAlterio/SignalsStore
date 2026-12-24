@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7845509">
+
+  <PropertyGroup>
+    <ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <StartupCommand>npm start</StartupCommand>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="libs\**;dist\**;.angular\**" />
+  </ItemGroup>
+
+</Project>
